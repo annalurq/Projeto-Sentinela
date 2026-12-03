@@ -1,4 +1,4 @@
-# Sentinela - Ana Lu
+# Sentinela - Anna Lu
 
 Sistema web para atendimento, triagem, consulta, estoque e chamada de pacientes.
 
