@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimento Hospitalar</title>
+    <style>
+      /* =========================================================
+   CONFIGURAÇÕES GERAIS
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef5f8;
+    color: #263238;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+}
+
+
+/* =========================================================
+   CONTAINER PRINCIPAL
+   ========================================================= */
+
+.container {
+    width: 100%;
+    max-width: 850px;
+
+    background: #ffffff;
+
+    border-radius: 16px;
+
+    padding: 35px 40px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.08);
+
+    border: 1px solid #e1e9ed;
+}
+
+
+/* =========================================================
+   TÍTULO
+   ========================================================= */
+
+h2 {
+    color: #087f8c;
+
+    font-size: 28px;
+
+    margin-bottom: 6px;
+
+    font-weight: 700;
+}
+
+.subtitulo {
+    color: #78909c;
+
+    font-size: 14px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   FORMULÁRIO
+   ========================================================= */
+
+#formAtendimento {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: 20px;
+
+    row-gap: 5px;
+}
+
+
+/* =========================================================
+   LABELS
+   ========================================================= */
+
+label {
+    display: block;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #455a64;
+
+    margin-top: 15px;
+
+    margin-bottom: 7px;
+}
+
+
+/* =========================================================
+   INPUTS E SELECTS
+   ========================================================= */
+
+input,
+select {
+    width: 100%;
+
+    height: 46px;
+
+    border: 1px solid #cfd8dc;
+
+    border-radius: 8px;
+
+    padding: 0 13px;
+
+    background-color: #ffffff;
+
+    color: #263238;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+   ========================================================= */
+
+input::placeholder {
+    color: #a7b3b8;
+}
+
+
+/* =========================================================
+   FOCO
+   ========================================================= */
+
+input:focus,
+select:focus {
+    border-color: #0b9aaa;
+
+    box-shadow:
+        0 0 0 3px rgba(11, 154, 170, 0.12);
+}
+
+
+/* =========================================================
+   CAMPO DESABILITADO
+   ========================================================= */
+
+input:disabled {
+    background-color: #f1f4f5;
+
+    color: #9e9e9e;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+select {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   CAMPOS QUE DEVEM OCUPAR A LINHA TODA
+   ========================================================= */
+
+/*
+   Nome
+*/
+#nome,
+#labelDocumento,
+#documento,
+#mae,
+#endereco,
+#emergencia,
+#foto {
+    grid-column: span 2;
+}
+
+
+/* =========================================================
+   FOTO
+   ========================================================= */
+
+#foto {
+    height: auto;
+
+    padding: 10px;
+
+    background-color: #f8fafb;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   BOTÃO
+   ========================================================= */
+
+button {
+    grid-column: span 2;
+
+    margin-top: 30px;
+
+    width: 100%;
+
+    height: 50px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #087f8c;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.1s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================================================
+   HOVER DO BOTÃO
+   ========================================================= */
+
+button:hover {
+    background: #066a75;
+
+    box-shadow:
+        0 5px 15px rgba(8, 127, 140, 0.25);
+}
+
+
+/* =========================================================
+   CLIQUE DO BOTÃO
+   ========================================================= */
+
+button:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================================================
+   VALIDAÇÃO DOS CAMPOS
+   ========================================================= */
+
+input:invalid:not(:placeholder-shown),
+select:invalid {
+    border-color: #cfd8dc;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .container {
+        margin-top: 15px;
+
+        padding: 25px 20px;
+
+        border-radius: 12px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    #formAtendimento {
+        grid-template-columns: 1fr;
+
+        column-gap: 0;
+    }
+
+    #nome,
+    #labelDocumento,
+    #documento,
+    #mae,
+    #endereco,
+    #emergencia,
+    #foto,
+    button {
+        grid-column: span 1;
+    }
+}
+
+
+/* =========================================================
+   TELAS MUITO PEQUENAS
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    input,
+    select {
+        height: 44px;
+
+        font-size: 13px;
+    }
+
+    button {
+        height: 48px;
+
+        font-size: 15px;
+    }
+}
+    </style>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ux.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Atendimento Hospitalar</h2>
+    <p class="subtitulo">Cadastro de paciente</p>
+
+    <form id="formAtendimento">
+
+        <!-- Nome -->
+        <div class="field span-2">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" placeholder="Digite o nome completo" required>
+        </div>
+
+        <!-- Tipo de documento -->
+        <div class="field">
+          <label for="tipoDocumento">Documento</label>
+          <select id="tipoDocumento" name="tipoDocumento" required>
+              <option value="">Selecione o documento</option>
+              <option value="CPF">CPF</option>
+              <option value="RG">RG</option>
+              <option value="OUTRO">Outro documento</option>
+          </select>
+        </div>
+
+        <!-- Número do documento -->
+        <div class="field">
+          <label for="documento" id="labelDocumento">Número do documento</label>
+          <input type="text" id="documento" name="documento" placeholder="Selecione o tipo de documento" disabled required>
+        </div>
+
+        <!-- Data de nascimento -->
+        <div class="field">
+          <label for="dataNascimento">Data de nascimento</label>
+          <input type="date" id="dataNascimento" name="dataNascimento" required>
+        </div>
+
+        <!-- Sexo -->
+        <div class="field">
+          <label for="sexo">Sexo</label>
+          <select id="sexo" name="sexo" required>
+              <option value="">Selecione</option>
+              <option value="Feminino">Feminino</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Prefiro não dizer">Prefiro não dizer</option>
+          </select>
+        </div>
+
+        <!-- Nome da mãe -->
+        <div class="field span-2">
+          <label for="mae">Nome da mãe</label>
+          <input type="text" id="mae" name="mae" placeholder="Digite o nome da mãe" required>
+        </div>
+
+        <!-- Estado civil -->
+        <div class="field">
+          <label for="estadoCivil">Estado civil</label>
+          <select id="estadoCivil" name="estadoCivil" required>
+              <option value="">Selecione</option>
+              <option value="Solteiro">Solteiro</option>
+              <option value="Casado">Casado</option>
+              <option value="Viúvo">Viúvo</option>
+          </select>
+        </div>
+
+        <!-- Endereço -->
+        <div class="field span-2">
+          <label for="endereco">Endereço</label>
+          <input type="text" id="endereco" name="endereco" placeholder="Rua, número, bairro, cidade..." required>
+        </div>
+
+        <!-- Telefone -->
+        <div class="field">
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" maxlength="15" required>
+        </div>
+
+        <!-- E-mail -->
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="paciente@email.com" required>
+        </div>
+
+        <!-- Contato de emergência -->
+        <div class="field span-2">
+          <label for="emergencia">Contato de emergência</label>
+          <input type="tel" id="emergencia" name="emergencia" placeholder="Nome e telefone do contato" required>
+        </div>
+
+        <!-- Tipo de atendimento -->
+        <div class="field">
+          <label for="tipoAtendimento">Tipo de atendimento</label>
+          <select id="tipoAtendimento" name="tipoAtendimento" required>
+              <option value="">Selecione</option>
+              <option value="Convenio">Convênio</option>
+              <option value="Particular">Particular</option>
+          </select>
+        </div>
+
+        <!-- Foto -->
+        <div class="field span-2">
+          <label for="foto">Foto do paciente</label>
+          <input type="file" id="foto" name="foto" accept="image/*">
+        </div>
+
+        <button type="submit">
+            Cadastrar paciente
+        </button>
+
+    </form>
+
+</div>
+
+
+<script>
+
+    // ==========================================================
+    // CONFIGURAÇÃO DO DOCUMENTO
+    // ==========================================================
+
+    const tipoDocumento = document.getElementById("tipoDocumento");
+    const documento = document.getElementById("documento");
+    const labelDocumento = document.getElementById("labelDocumento");
+
+
+    tipoDocumento.addEventListener("change", function () {
+
+        const tipo = this.value;
+
+        documento.value = "";
+        documento.disabled = !tipo;
+
+        if (tipo === "CPF") {
+
+            labelDocumento.textContent = "CPF";
+            documento.placeholder = "000.000.000-00";
+            documento.maxLength = 14;
+
+        } else if (tipo === "RG") {
+
+            labelDocumento.textContent = "RG";
+            documento.placeholder = "00.000.000-0";
+            documento.maxLength = 12;
+
+        } else if (tipo === "OUTRO") {
+
+            labelDocumento.textContent = "Número do documento";
+            documento.placeholder = "Digite o número do documento";
+            documento.maxLength = 30;
+
+        } else {
+
+            labelDocumento.textContent = "Número do documento";
+            documento.placeholder = "Selecione o tipo de documento";
+
+        }
+
+    });
+
+
+    // ==========================================================
+    // FORMATAÇÃO DO DOCUMENTO
+    // ==========================================================
+
+    documento.addEventListener("input", function () {
+
+        const tipo = tipoDocumento.value;
+
+        let valor = this.value;
+
+        if (tipo === "CPF") {
+
+            valor = valor.replace(/\D/g, "");
+
+            if (valor.length > 11) {
+                valor = valor.substring(0, 11);
+            }
+
+            valor = valor.replace(
+                /(\d{3})(\d)/,
+                "$1.$2"
+            );
+
+            valor = valor.replace(
+                /(\d{3})(\d)/,
+                "$1.$2"
+            );
+
+            valor = valor.replace(
+                /(\d{3})(\d{1,2})$/,
+                "$1-$2"
+            );
+
+            this.value = valor;
+
+        }
+
+        else if (tipo === "RG") {
+
+            // Permite números e X
+            valor = valor
+                .replace(/[^0-9xX]/g, "")
+                .toUpperCase();
+
+            if (valor.length > 9) {
+                valor = valor.substring(0, 9);
+            }
+
+            // Formato aproximado: 00.000.000-0
+            if (valor.length >= 3) {
+                valor =
+                    valor.substring(0, 2) +
+                    "." +
+                    valor.substring(2);
+            }
+
+            if (valor.length >= 7) {
+                valor =
+                    valor.substring(0, 6) +
+                    "." +
+                    valor.substring(6);
+            }
+
+            if (valor.length >= 10) {
+                valor =
+                    valor.substring(0, 10) +
+                    "-" +
+                    valor.substring(10);
+            }
+
+            this.value = valor;
+
+        }
+
+        else if (tipo === "OUTRO") {
+
+            // Outro documento: permite letras e números
+            this.value = valor
+                .replace(/[^a-zA-Z0-9.\-\/]/g, "")
+                .substring(0, 30);
+
+        }
+
+    });
+
+
+    // ==========================================================
+    // TELEFONE
+    // ==========================================================
+
+    function formatarTelefone(valor) {
+
+        valor = valor.replace(/\D/g, "");
+
+        if (valor.length > 11) {
+            valor = valor.substring(0, 11);
+        }
+
+        if (valor.length <= 10) {
+
+            valor = valor.replace(
+                /^(\d{2})(\d)/,
+                "($1) $2"
+            );
+
+            valor = valor.replace(
+                /(\d{4})(\d)/,
+                "$1-$2"
+            );
+
+        } else {
+
+            valor = valor.replace(
+                /^(\d{2})(\d)/,
+                "($1) $2"
+            );
+
+            valor = valor.replace(
+                /(\d{5})(\d)/,
+                "$1-$2"
+            );
+
+        }
+
+        return valor;
+    }
+
+
+    document
+        .getElementById("telefone")
+        .addEventListener("input", function () {
+
+            this.value = formatarTelefone(this.value);
+
+        });
+
+
+    // ==========================================================
+    // DATA DE NASCIMENTO
+    // ==========================================================
+
+    const dataNascimento =
+        document.getElementById("dataNascimento");
+
+    // Impede datas futuras
+    const hoje = new Date();
+
+    const ano = hoje.getFullYear();
+    const mes = String(
+        hoje.getMonth() + 1
+    ).padStart(2, "0");
+
+    const dia = String(
+        hoje.getDate()
+    ).padStart(2, "0");
+
+    dataNascimento.max =
+        `${ano}-${mes}-${dia}`;
+
+
+    // ==========================================================
+    // ENVIO DO FORMULÁRIO
+    // ==========================================================
+
+    document
+        .getElementById("formAtendimento")
+        .addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const dados = {
+
+                nome: document
+                    .getElementById("nome")
+                    .value
+                    .trim(),
+
+                tipoDocumento: document
+                    .getElementById("tipoDocumento")
+                    .value,
+
+                documento: document
+                    .getElementById("documento")
+                    .value
+                    .trim(),
+
+                dataNascimento: document
+                    .getElementById("dataNascimento")
+                    .value,
+
+                sexo: document
+                    .getElementById("sexo")
+                    .value,
+
+                mae: document
+                    .getElementById("mae")
+                    .value
+                    .trim(),
+
+                estadoCivil: document
+                    .getElementById("estadoCivil")
+                    .value,
+
+                endereco: document
+                    .getElementById("endereco")
+                    .value
+                    .trim(),
+
+                telefone: document
+                    .getElementById("telefone")
+                    .value
+                    .trim(),
+
+                email: document
+                    .getElementById("email")
+                    .value
+                    .trim(),
+
+                emergencia: document
+                    .getElementById("emergencia")
+                    .value
+                    .trim(),
+
+                tipoAtendimento: document
+                    .getElementById("tipoAtendimento")
+                    .value
+
+            };
+
+
+            // Verificação básica
+            if (!dados.tipoDocumento) {
+
+                alert("Selecione o tipo de documento.");
+
+                return;
+            }
+
+
+            if (!dados.documento) {
+
+                alert("Digite o número do documento.");
+
+                return;
+            }
+
+
+            try {
+
+                const resposta = await fetch(
+                    "/atendimento",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(dados)
+                    }
+                );
+
+
+                if (!resposta.ok) {
+
+                    throw new Error(
+                        "Erro ao cadastrar paciente."
+                    );
+
+                }
+
+
+                alert(
+                    "Paciente cadastrado com sucesso e enviado para triagem."
+                );
+
+
+                // Limpa o formulário
+                document
+                    .getElementById("formAtendimento")
+                    .reset();
+
+                documento.disabled = true;
+
+
+            } catch (erro) {
+
+                console.error(erro);
+
+                alert(
+                    "Não foi possível cadastrar o paciente. Verifique se o servidor está funcionando."
+                );
+
+            }
+
+        });
+
+</script>
+
+<script src="js/app-shell.js"></script>
+</body>
+</html>

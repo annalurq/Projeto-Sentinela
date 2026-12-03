@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicações prescritas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ux.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Medicações prescritas</h1>
+  <p class="subtitle">Consulte as prescrições registradas no sistema.</p>
+
+  <!-- IMPLEMENTADO: local onde a lista de medicações será exibida -->
+  <div id="listaMedicacoes"></div>
+
+</div>
+
+<script>
+
+// IMPLEMENTADO: busca as consultas salvas e mostra as medicações
+function carregarMedicacoesPrescritas() {
+  fetch("/medicacoes")
+    .then(r =>r.json())
+    .then(data => {
+      const div = document.getElementById("listaMedicacoes");
+
+      div.innerHTML = "";
+
+      if (data.length === 0) {
+        div.innerHTML = "<p>Nenhuma medicação prescrita.</p>";
+        return;
+      }
+
+      data.forEach(c => {
+        div.innerHTML += `
+          <div class="card">
+            <h3>${c.paciente}</h3>
+
+            <p>
+              <b>Medicação:</b>
+              ${c.medicacao}
+            </p>
+
+            <p>
+              <b>Diagnóstico:</b>
+              ${c.diagnostico}
+            </p>
+
+            <p>
+              <b>Observações:</b>
+              ${c.obs || "Nenhuma"}
+            </p>
+          </div>
+        `;
+      });
+    });
+}
+
+carregarMedicacoesPrescritas();
+
+</script>
+
+<script src="js/app-shell.js"></script>
+</body>
+</html>

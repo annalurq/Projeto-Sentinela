@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentinela - Login</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ux.css">
+</head>
+<body>
+<main class="login-shell">
+  <section class="login-brand">
+    <div class="brand-mark">&#10010;</div>
+    <h1>Sentinela</h1>
+    <p class="brand-sub">Sistema hospitalar integrado</p>
+    <ul>
+      <li>Recepção e triagem de pacientes</li>
+      <li>Consultas, prescrições e alta</li>
+      <li>Estoque, acessos e chamadas na TV</li>
+    </ul>
+    <p class="brand-foot">Acesso restrito às equipes autorizadas do hospital.</p>
+  </section>
+
+  <div class="login-main">
+    <div class="login-card">
+      <div class="login-header">
+        <span class="eyebrow">Acesso ao sistema</span>
+        <h2>Entrar</h2>
+        <p>Use o usuário e a senha fornecidos pelo administrador do setor.</p>
+      </div>
+
+      <div id="msgErro" class="error-msg" role="alert"></div>
+
+      <form onsubmit="login(event)">
+        <div class="form-group">
+          <label for="usuario">Usuário</label>
+          <input id="usuario" placeholder="Ex.: admin, medico, triagem" autocomplete="username" required autofocus>
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha</label>
+          <div class="password-field">
+            <input id="senha" type="password" placeholder="Sua senha de acesso" autocomplete="current-password" required>
+            <button type="button" class="btn-toggle-pass" id="btnVerSenha" onclick="alternarSenha()" aria-label="Mostrar senha">Mostrar</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnEntrar">Entrar no sistema</button>
+      </form>
+
+      <div class="quick-links">
+        <span>Painel público</span>
+        <a href="tv.html" target="_blank" rel="noopener">Abrir tela de chamadas</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+function alternarSenha() {
+  const campo = document.getElementById("senha");
+  const botao = document.getElementById("btnVerSenha");
+  const mostrar = campo.type === "password";
+  campo.type = mostrar ? "text" : "password";
+  botao.textContent = mostrar ? "Ocultar" : "Mostrar";
+  botao.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+}
+
+function login(e) {
+  if (e) e.preventDefault();
+  const erroDiv = document.getElementById("msgErro");
+  const btn = document.getElementById("btnEntrar");
+  erroDiv.style.display = "none";
+  btn.disabled = true;
+  btn.innerText = "Verificando...";
+
+  fetch("/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      usuario: document.getElementById("usuario").value.trim(),
+      senha: document.getElementById("senha").value
+    })
+  })
+  .then(async r => {
+    const data = await r.json();
+    if (!r.ok || data.erro) {
+      throw new Error(data.erro || "Credenciais inválidas");
+    }
+    return data;
+  })
+  .then(data => {
+    localStorage.setItem("hospital_user", JSON.stringify(data));
+    if (data.token) sessionStorage.setItem("tokenAdmin", data.token);
+    else sessionStorage.removeItem("tokenAdmin");
+
+    const rotas = {
+      admin: "admin.html",
+      atendimento: "atendimento.html",
+      triagem: "triagem.html",
+      medico: "medico.html",
+      medicacoes: "medicacoes.html",
+      almoxarifado: "almoxarifado.html",
+      tv: "tv.html"
+    };
+
+    if (rotas[data.tipo]) {
+      location.href = rotas[data.tipo];
+    } else {
+      location.href = data.tipo + ".html";
+    }
+  })
+  .catch(err => {
+    erroDiv.innerText = err.message || "Usuário ou senha inválidos!";
+    erroDiv.style.display = "block";
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.innerText = "Entrar no sistema";
+  });
+}
+
+// Atalho de teclado para o painel administrativo
+window.addEventListener("keydown", function(e) {
+  if (e.ctrlKey && e.altKey && (e.key === "a" || e.key === "A")) {
+    e.preventDefault();
+    window.location.href = "admin.html";
+  }
+});
+</script>
+</body>
+</html>
